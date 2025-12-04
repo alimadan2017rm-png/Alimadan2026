@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح مسائل الخمس (1231 - 1237)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap');
+
+        :root {
+            --primary-color: #1a5f7a; /* لون أزرق بحري غامق وقور */
+            --secondary-color: #c89b3c; /* لون ذهبي للعناوين المهمة */
+            --bg-color: #f4f7f6;
+            --text-color: #2c3e50;
+            --accent-light: #e8f1f5;
+            --border-radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --matn-bg: #fffbe6; /* خلفية لنص المتن */
+            --sharh-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0f3c4e);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border-right: 3px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--accent-light);
+            color: var(--primary-color);
+            border-right-color: var(--secondary-color);
+        }
+
+        /* --- Main Content Cards --- */
+        .masala-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .card-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* --- Matn Styling --- */
+        .matn-box {
+            background-color: var(--matn-bg);
+            border-right: 5px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .matn-label {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* --- Explanation Styling --- */
+        .sharh-section h3 {
+            color: var(--primary-color);
+            margin: 20px 0 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .sharh-section h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 25px;
+            background: var(--secondary-color);
+            margin-left: 10px;
+            border-radius: 4px;
+        }
+
+        /* --- Tables --- */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .custom-table th, .custom-table td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: right;
+        }
+
+        .custom-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .custom-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* --- Tree Diagram (CSS Only) --- */
+        .tree {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        .tree ul {
+            padding-top: 20px; 
+            position: relative;
+            transition: all 0.5s;
+        }
+
+        .tree li {
+            float: right; 
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+
+        /* Connectors */
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute; 
+            top: 0; 
+            right: 50%;
+            border-top: 2px solid #ccc;
+            width: 50%; 
+            height: 20px;
+        }
+        .tree li::after {
+            right: auto; 
+            left: 50%;
+            border-left: 2px solid #ccc;
+        }
+
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+
+        .tree li:only-child { 
+            padding-top: 0;
+        }
+
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+
+        .tree li:last-child::before {
+            border-right: 2px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+
+        .tree ul ul::before {
+            content: '';
+            position: absolute; 
+            top: 0; 
+            left: 50%;
+            border-left: 2px solid #ccc;
+            width: 0; 
+            height: 20px;
+        }
+
+        .tree li a {
+            border: 2px solid var(--primary-color);
+            padding: 10px 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            display: inline-block;
+            border-radius: 5px;
+            transition: all 0.5s;
+            background: white;
+            min-width: 120px;
+        }
+
+        .tree li a:hover, .tree li a:hover+ul li a {
+            background: var(--accent-light);
+            border-color: var(--secondary-color);
+        }
+
+        /* --- Tabs --- */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #666;
+            outline: none;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none; /* Can be toggleable in mobile view */
+            }
+        }
+        
+        .note-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>شرح مسائل الخمس</h1>
+    <p>تحليل تفصيلي، تشجير، وجدولة للمسائل (1231 - 1237) وفقاً للنص المعتمد</p>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <h3>فهرس المسائل</h3>
+        <a href="#m1231" class="nav-link">م 1231: أداء الدين من المؤونة</a>
+        <a href="#m1232" class="nav-link">م 1232: الدين لغير المؤونة</a>
+        <a href="#m1233" class="nav-link">م 1233: جبر الخسارة بالربح</a>
+        <a href="#m1234" class="nav-link">م 1234: تعدد التجارات</a>
+        <a href="#m1235" class="nav-link">م 1235: تلف غير مال التكسب</a>
+        <a href="#m1236" class="nav-link">م 1236: تلف المؤونة</a>
+        <a href="#m1237" class="nav-link">م 1237: الإقالة والخمس</a>
+    </aside>
+
+    <main>
+
+        <section id="m1231" class="masala-card">
+            <div class="card-header">
+                <h2>مسألة 1231: حكم أداء الدين من المؤونة</h2>
+            </div>
+            <div class="card-body">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'm1231-sharh')">الشرح والتحليل</button>
+                    <button class="tab-btn" onclick="openTab(event, 'm1231-tree')">التشجير الهيكلي</button>
+                </div>
+
+                <div id="m1231-sharh" class="tab-content active">
+                    <div class="matn-box">
+                        <span class="matn-label">نص المتن</span>
+                        أداء الدين من المؤونة سواء أكان حدوثه في سنة الربح أم فيما قبلها، تمكن من أدائه قبل ذلك أم لا... إلا أن يكون ديناً لمؤونة تحصيل الربح من دون وجود بدل له، أو يكون ديناً لمؤونته في تلك السنة فإن مقداره يكون مستثنى من الربح.
+                    </div>
+
+                    <div class="sharh-section">
+                        <h3>1. القاعدة العامة (الضابطة)</h3>
+                        <p>يُعد سداد الديون جزءاً من "المؤونة" المستثناة من الخمس. هذا يعني أن المكلف إذا كان عليه دين وقام بسداده من أرباح سنته، فإن المبلغ المدفوع للسداد لا يجب فيه الخمس، بغض النظر عن:</p>
+                        <ul>
+                            <li><strong>توقيت الدين:</strong> سواء حدث الدين في نفس سنة الربح أو في سنوات سابقة.</li>
+                            <li><strong>القدرة السابقة:</strong> سواء كان متمكناً من سداده سابقاً ولم يسدد، أو لم يكن متمكناً.</li>
+                        </ul>
+
+                        <h3>2. تفصيل حالات أداء الدين (الاستثناءات والشروط)</h3>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>الحالة</th>
+                                    <th>الحكم الشرعي</th>
+                                    <th>التوضيح</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>سدد الدين خلال السنة</td>
+                                    <td>يُعد من المؤونة ولا خمس فيه</td>
+                                    <td>أي مبلغ يدفعه للدائن يُخصم من الأرباح قبل التخميس.</td>
+                                </tr>
+                                <tr>
+                                    <td>لم يسدد الدين حتى انقضت السنة</td>
+                                    <td>وجب الخمس في الربح كاملاً</td>
+                                    <td>لا يُستثنى مقدار الدين من الربح الموجود (لأنه لم يُصرف فعلياً في المؤونة)، إلا في استثناءات خاصة.</td>
+                                </tr>
+                                <tr>
+                                    <td>دين لمؤونة تحصيل الربح (بلا بدل)</td>
+                                    <td>يُستثنى مقداره وإن لم يسدده</td>
+                                    <td>مثال: استدان لشراء وقود للسيارة التي يعمل بها، واستهلك الوقود. هنا يُخصم الدين من الربح حتى لو لم يسدده بعد.</td>
+                                </tr>
+                                <tr>
+                                    <td>دين لمؤونة معيشته في تلك السنة</td>
+                                    <td>يُستثنى مقداره وإن لم يسدده</td>
+                                    <td>مثال: استدان للأكل والشرب في نفس السنة. يُخصم الدين من الربح حتى لو لم يسدده.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>3. مصدر السداد (تنبيه دقيق للمصنف)</h3>
+                        <p>ذكر المصنف تفصيلاً دقيقاً حول "من أين تم سداد الدين" في السنة التالية:</p>
+                        <ul>
+                            <li><strong>من الربح المخمس (أو المستثنى):</strong> لا مشكلة، برأت ذمته ولا شيء عليه.</li>
+                            <li><strong>من ربح السنة الجديدة:</strong>
+                                <ul>
+                                    <li>إذا كان الربح القديم (الذي استثني له سابقاً) قد <strong>تلف</strong> أو صُرف في مؤونة: يُعد السداد من مؤونة السنة الجديدة (جائز ولا خمس فيه).</li>
+                                    <li>إذا كان الربح القديم <strong>باقياً</strong> (بعينه أو بدله كبضاعة): لا يُعد سداد الدين من مؤونة السنة الجديدة. بل يجب عليه تخميس المبلغ الذي سدد به الدين من أرباح السنة الجديدة.</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h3>4. شمولية مفهوم الدين</h3>
+                        <p>أوضح المصنف أن "أداء الدين من المؤونة" يشمل جميع أنواع الديون، سواء كانت:</p>
+                        <div class="note-box">
+                            <strong>أنواع الديون المشمولة:</strong><br>
+                            1. <strong>اختيارية:</strong> كالقروض، الشراء بالذمة (الآجل).<br>
+                            2. <strong>قهـرية:</strong> كأروش الجنايات (ديات)، قيم المتلفات (كسر شيء لغيره)، نفقة الزوجة.<br>
+                            3. <strong>حقوق شرعية:</strong> إذا انتقل الخمس أو الزكاة لذمته، النذور، الكفارات.<br>
+                            <em>ملاحظة:</em> إذا أدى الواجبات المالية (نذر/كفارة) من ربح السنة، لا خمس فيها. وإن لم يؤدها، وجب الخمس في الربح.
+                        </div>
+                    </div>
+                </div>
+
+                <div id="m1231-tree" class="tab-content">
+                    <div class="tree">
+                        <ul>
+                            <li>
+                                <a href="#">أداء الدين</a>
+                                <ul>
+                                    <li>
+                                        <a href="#">وقت الأداء</a>
+                                        <ul>
+                                            <li>
+                                                <a href="#">أثناء السنة</a>
+                                                <ul>
+                                                    <li><a href="#">من المؤونة (لا خمس)</a></li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">بعد انقضاء السنة</a>
+                                                <ul>
+                                                    <li>
+                                                        <a href="#">لم يسدده</a>
+                                                        <ul>
+                                                            <li><a href="#">يجب الخمس في الربح (لا يستثنى الدين)</a></li>
+                                                            <li>
+                                                                <a href="#">استثناء</a>
+                                                                <ul>
+                                                                    <li><a href="#">دين تحصيل ربح (بلا بدل)</a></li>
+                                                                    <li><a href="#">دين مؤونة نفس السنة</a></li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">نوع الدين</a>
+                                        <ul>
+                                            <li><a href="#">حق الناس (قرض/ضمان)</a></li>
+                                            <li><a href="#">حق الله (نذر/كفارة/خمس في الذمة)</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="m1232" class="masala-card">
+            <div class="card-header">
+                <h2>مسألة 1232: الدين لزيادة رأس المال (ما ليس مؤونة)</h2>
+            </div>
+            <div class="card-body">
+                <div class="matn-box">
+                    <span class="matn-label">نص المتن</span>
+                    إذا اشترى ما ليس من المؤونة بالذمة أو استدان شيئاً لإضافته إلى رأس ماله ونحو ذلك - مما يكون بدل دينه موجوداً ولم يكن من المؤونة - جاز له أداء دينه من أرباح السنة اللاحقة...
+                </div>
+                
+                <div class="sharh-section">
+                    <h3>تحليل المسألة</h3>
+                    <p>تتحدث المسألة عن شخص استدان <strong>ليس للأكل والشرب (المؤونة)</strong>، بل ليشتري أصلاً استثمارياً (عقار للتجارة، بضاعة، زيادة رأس مال).</p>
+                    
+                    <table class="custom-table">
+                        <tr>
+                            <th>السيناريو</th>
+                            <th>الحكم الشرعي</th>
+                            <th>مثال توضيحي</th>
+                        </tr>
+                        <tr>
+                            <td>أداء الدين من أرباح السنة</td>
+                            <td>جائز، ويعد من المؤونة</td>
+                            <td>اقترض لشراء سيارة أجرة، وسدد القرض من أرباحه. السداد صحيح ولا خمس في المال المدفوع.</td>
+                        </tr>
+                        <tr>
+                            <td>مصير "البدل" (الشيء المشترى)</td>
+                            <td>يُعد ربحاً لتلك السنة فيجب تخميسه</td>
+                            <td>بما أنه سدد الدين من الأرباح، أصبحت السيارة (البدل) ملكاً خالصاً له من الأرباح، فيجب تقييمها ودفع خمسها في نهاية السنة.</td>
+                        </tr>
+                        <tr>
+                            <td>ارتفاع قيمة "البدل"</td>
+                            <td>الزيادة تخمس حسب سنة حدوثها</td>
+                            <td>إذا ارتفعت قيمة السيارة في السنة السابقة قبل سداد الدين، فالزيادة تُحسب من أرباح السنة السابقة، لا الحالية.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="m1233" class="masala-card">
+            <div class="card-header">
+                <h2>مسألة 1233: الجبر (تعويض الخسارة بالربح)</h2>
+            </div>
+            <div class="card-body">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'm1233-sharh')">الشرح والتفصيل</button>
+                    <button class="tab-btn" onclick="openTab(event, 'm1233-tree')">تطبيقات عملية</button>
+                </div>
+
+                <div id="m1233-sharh" class="tab-content active">
+                    <div class="matn-box">
+                        <span class="matn-label">نص المتن</span>
+                        إذا اتجر برأس ماله مراراً متعدّدة في السنة فخسر في بعض تلك المعاملات في وقت وربح في آخر يجبر الخسران بالربح وإن كان الربح بعد الخسران...
+                    </div>
+                    
+                    <div class="sharh-section">
+                        <h3>قاعدة "الجبر" في التجارة</h3>
+                        <p>التاجر الذي يبيع ويشتري عدة مرات في السنة، العبرة عنده بـ <strong>المحصلة النهائية</strong> في آخر السنة.</p>
+                        <ul>
+                            <li><strong>الربح يجبر الخسارة:</strong> لا يهم متى وقعت الخسارة (أول السنة أو آخرها).</li>
+                            <li><strong>النتيجة النهائية:</strong>
+                                <ul>
+                                    <li>(مجموع الأرباح) - (مجموع الخسائر) = <strong>الناتج الصافي</strong>.</li>
+                                    <li>إذا كان الناتج (+): يخمس الزائد.</li>
+                                    <li>إذا كان الناتج (0): لا خمس.</li>
+                                    <li>إذا كان الناتج (-): لا خمس، ورأس المال نقص للسنة القادمة.</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h3>تطبيقات خاصة (أهل الزراعة والمواشي)</h3>
+                        <p>ذكر المصنف أمثلة تطبيقية هامة لتوضيح "الجبر":</p>
+                        
+                        <h4>1. الإنفاق من رأس المال (التجار والزراع)</h4>
+                        <p>غالباً ما يصرف التاجر أو المزارع من ماله الخاص قبل ظهور الربح أو المحصول.
+                        <br><strong>الحكم:</strong> يجوز له تعويض ما صرفه من الأرباح/المحصول عند ظهوره، ولا يخمس إلا ما زاد عن تغطية المصاريف.</p>
+
+                        <h4>2. أهل المواشي (تفصيل دقيق)</h4>
+                        <p>إذا كان عنده قطيع (أمهات) خُمس في السنة السابقة، وفي السنة الجديدة:</p>
+                        <ul>
+                            <li>باع بعضها للمؤونة.</li>
+                            <li>أو مات بعضها.</li>
+                            <li>أو سُرق بعضها.</li>
+                        </ul>
+                        <p><strong>الحكم:</strong> يجبر هذا النقص من "نتاج" السنة الجديدة (السخال، الصوف، السمن، اللبن).
+                        <br><em>مثال:</em> ماتت 10 شياه (قيمة 1000). ولدت 10 سخال (قيمة 1000). النتيجة: لا ربح ولا خسارة، فلا خمس.</p>
+                    </div>
+                </div>
+
+                <div id="m1233-tree" class="tab-content">
+                    <div class="tree">
+                        <ul>
+                            <li>
+                                <a href="#">معاملات السنة الواحدة</a>
+                                <ul>
+                                    <li>
+                                        <a href="#">خسارة في صفقة (أ)</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">ربح في صفقة (ب)</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">الحكم: التقاص (الجبر)</a>
+                                        <ul>
+                                            <li><a href="#">الصافي > 0 : خمس الزيادة</a></li>
+                                            <li><a href="#">الصافي <= 0 : لا خمس</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="note-box">
+                        <strong>مثال عملي:</strong><br>
+                        تاجر بدأ بـ 10,000 دينار.<br>
+                        الشهر 1: خسر 2,000.<br>
+                        الشهر 5: ربح 5,000.<br>
+                        الشهر 10: صرف 1,000 نفقات تجارية.<br>
+                        <strong>نهاية السنة:</strong> (5000 ربح) - (2000 خسارة) - (1000 نفقات) = 2,000 ربح صافي. <br>
+                        يخمس الـ 2,000 فقط.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="m1234" class="masala-card">
+            <div class="card-header">
+                <h2>مسألة 1234: توزيع رأس المال (تعدد التجارات)</h2>
+            </div>
+            <div class="card-body">
+                <div class="matn-box">
+                    <span class="matn-label">نص المتن</span>
+                    إذا وزّع رأس ماله على تجارات متعدّدة كما إذا اشترى ببعضه حنطة وببعضه شكراً فخسر في أحدهما وربح في الآخر جاز جبر الخسارة بالربح... نعم إذا تمايزت التجارات... ففي جواز الجبر إشكال.
+                </div>
+
+                <div class="sharh-section">
+                    <h3>الضابطة في تعدد التجارات</h3>
+                    <p>هنا يميز المصنف بين حالتين دقيقتين:</p>
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>الحالة</th>
+                                <th>الوصف</th>
+                                <th>الحكم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>وحدة التجارة وتعدد البضاعة</strong></td>
+                                <td>تاجر مواد غذائية، اشترى (سكر) و(قمح). خسر في السكر وربح في القمح.</td>
+                                <td><strong>يجوز الجبر:</strong> تغطى خسارة السكر بربح القمح.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>تمايز التجارات (استقلال تام)</strong></td>
+                                <td>لديه تجارة أقمشة بحسابات خاصة، وتجارة عقارات بحسابات خاصة. أو (تجارة) و(زراعة).</td>
+                                <td><strong>الأحوط لزوماً عدم الجبر:</strong> لا يغطي خسارة العقار بربح القماش. يخمس ربح القماش، وتبقى خسارة العقار على حالها.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="masala-card">
+            <div class="card-header">
+                <h2>مسائل التلف والإقالة (1235 - 1237)</h2>
+            </div>
+            <div class="card-body">
+                
+                <div id="m1235" class="sharh-section">
+                    <h3>م 1235: تلف ما ليس للتكسب ولا مؤونة</h3>
+                    <p class="matn-box">إذا تلف بعض أمواله مما ليس من مال التكسب ولا من مؤونته لم تجبر من أرباح سنة التلف.</p>
+                    <p><strong>الشرح:</strong> إذا كان لديه مال جامد (ليس للتجارة وليس من احتياجاته المعيشية) وتلف، لا يجوز له تعويض قيمته من أرباح السنة قبل تخميسها.</p>
+                </div>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+
+                <div id="m1236" class="sharh-section">
+                    <h3>م 1236: تلف المؤونة (البيت، السيارة، الأثاث)</h3>
+                    <div class="matn-box">إذا انهدمت دار سكناه أو تلف بعض أمواله مما هو من مؤونته... لم تجبر أيضاً من أرباح سنة التلف، نعم يجوز له أن يعمر منها داره...</div>
+                    <div class="tree">
+                        <ul>
+                            <li>
+                                <a href="#">تلف المؤونة (مثل سيارته الخاصة)</a>
+                                <ul>
+                                    <li>
+                                        <a href="#">خصم قيمتها من الربح؟</a>
+                                        <ul>
+                                            <li><a href="#">لا يجوز</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">شراء بديل/إصلاح من الربح؟</a>
+                                        <ul>
+                                            <li><a href="#">يجوز (يعد مؤونة جديدة)</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <p><strong>توضيح دقيق:</strong> لا تقل "خسرت سيارتي التي قيمتها 10 آلاف، سأخصم 10 آلاف من أرباحي". هذا غير جائز. ولكن قل: "سأشتري سيارة جديدة بـ 10 آلاف من أرباحي". هذا جائز ويعد من المؤونة المستثناة.</p>
+                </div>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+
+                <div id="m1237" class="sharh-section">
+                    <h3>م 1237: الإقالة في البيع</h3>
+                    <div class="matn-box">إذا أجرى معاملة فربح فيها ثم استقاله الطرف الآخر فأقاله لم يسقط الخمس عما ربحه إلا إذا كان من شأنه أن يقيله...</div>
+                    <p><strong>المسألة:</strong> باع سلعة وربح فيها، ثم طلب المشتري إلغاء البيع (الإقالة).</p>
+                    <ul>
+                        <li><strong>الأصل:</strong> الربح تحقق، فالخمس واجب، حتى لو ألغى البيع لاحقاً (لأن الإقالة معاملة جديدة).</li>
+                        <li><strong>الاستثناء:</strong> يسقط الخمس في حالة واحدة:
+                            <ul>
+                                <li>إذا كان من شأن البائع قبول الإقالة عرفاً (مثل "خيار الشرط" إذا رد الثمن).</li>
+                                <li>وحدثت الإقالة قبل انقضاء السنة.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        // Get parent card to scope the selection
+        var cardBody = evt.currentTarget.closest('.card-body');
+        
+        // Hide all tab content within this card
+        var tabContents = cardBody.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabContents.length; i++) {
+            tabContents[i].classList.remove("active");
+            tabContents[i].style.display = "none";
+        }
+
+        // Remove active class from all buttons within this card
+        var tabLinks = cardBody.getElementsByClassName("tab-btn");
+        for (var i = 0; i < tabLinks.length; i++) {
+            tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+        }
+
+        // Show the current tab, and add an "active" class to the button that opened the tab
+        var selectedTab = document.getElementById(tabName);
+        selectedTab.style.display = "block";
+        // Small timeout to allow display:block to apply before adding opacity class for animation
+        setTimeout(() => {
+            selectedTab.classList.add("active");
+        }, 10);
+        
+        evt.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>
